@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李坤 | 个人空间</title>
+    <meta name="description" content="李坤的个人网站 - 创造 · 记录 · 探索">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ============================================================
+         1. CSS VARIABLES
+         ============================================================ -->
+    <style>
+        :root {
+            /* Backgrounds */
+            --bg: #faf9f6;
+            --bg-alt: #f3f2ee;
+            --card: #ffffff;
+            --card-hover: #fafaf8;
+
+            /* Accent — muted blue-purple */
+            --accent: #7b8cb5;
+            --accent-light: #9b9dc8;
+            --accent-dark: #5a6b8a;
+            --accent-soft: #b8c4dd;
+            --accent-gradient: linear-gradient(135deg, #7b8cb5 0%, #8e90be 40%, #a899c8 100%);
+            --accent-gradient-subtle: linear-gradient(135deg, rgba(123,140,181,0.08) 0%, rgba(142,144,190,0.06) 40%, rgba(168,153,200,0.08) 100%);
+
+            /* Text */
+            --text: #2d2d2d;
+            --text-secondary: #5a5a5a;
+            --text-muted: #8a8a8a;
+            --text-on-accent: #ffffff;
+
+            /* Borders */
+            --border: #e5e3de;
+            --border-light: #f0ede8;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+            --shadow-button: 0 4px 14px rgba(123,140,181,0.25);
+
+            /* Radii */
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* Typography */
+            --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+
+            /* Layout */
+            --navbar-h: 64px;
+            --content-max: 1100px;
+            --section-py: 100px;
+        }
+    </style>
+
+    <!-- ============================================================
+         2. RESET & BASE
+         ============================================================ -->
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--navbar-h);
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-soft) var(--bg);
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 3px; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(123,140,181,0.2);
+            color: var(--text);
+        }
+
+        /* Links */
+        a {
+            color: var(--accent-dark);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        a:hover { color: var(--accent); }
+
+        /* Typography base */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text);
+        }
+        p { color: var(--text-secondary); }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Section base */
+        .section {
+            position: relative;
+            padding: var(--section-py) 24px;
+            z-index: 1;
+        }
+        .section-alt {
+            background: var(--bg-alt);
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+        .container {
+            max-width: var(--content-max);
+            margin: 0 auto;
+        }
+    </style>
+
+    <!-- ============================================================
+         3. SPLASH PAGE
+         ============================================================ -->
+    <style>
+        /* Hidden SVG filter definition for noise texture */
+        .sr-only { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-gradient);
+            transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+            will-change: opacity;
+        }
+        /* Noise overlay via pseudo-element */
+        #splash::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            background-size: 256px 256px;
+            pointer-events: none;
+        }
+        /* Soft radial overlay for depth */
+        #splash::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,0.12) 100%);
+            pointer-events: none;
+        }
+
+        #splash.splash-exit {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--text-on-accent);
+            animation: splashFadeIn 0.9s 0.2s var(--ease-out) both;
+        }
+        @keyframes splashFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .splash-icon {
+            display: inline-block;
+            width: 56px;
+            height: 56px;
+            margin-bottom: 24px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: rgba(255,255,255,0.9);
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(4px);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .splash-name {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .splash-tagline {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 48px;
+        }
+
+        .splash-enter {
+            display: inline-block;
+            padding: 14px 48px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            font-weight: 400;
+            letter-spacing: 2px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+        .splash-enter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-full);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .splash-enter:hover {
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+        }
+        .splash-enter:hover::before {
+            opacity: 1;
+        }
+        .splash-enter:active {
+            transform: scale(0.96);
+        }
+
+        /* No-JS fallback: show a note */
+        .nojs-note {
+            display: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+    </style>
+
+    <!-- ============================================================
+         4. NAVBAR
+         ============================================================ -->
+    <style>
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--navbar-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            background: transparent;
+            transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+        }
+        #navbar.scrolled {
+            background: rgba(250,249,246,0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text);
+            flex-shrink: 0;
+        }
+        .nav-logo .nav-logo-dot {
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+        .nav-links a {
+            display: block;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-dark);
+            background: rgba(123,140,181,0.06);
+        }
+
+        /* Mobile hamburger */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s var(--ease);
+        }
+        .nav-hamburger.open span:nth-child(1) {
+            transform: translateY(6.5px) rotate(45deg);
+        }
+        .nav-hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-hamburger.open span:nth-child(3) {
+            transform: translateY(-6.5px) rotate(-45deg);
+        }
+
+        /* Mobile nav */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                flex-direction: column;
+                background: rgba(255,255,255,0.96);
+                backdrop-filter: blur(20px);
+                padding: 100px 32px 32px;
+                gap: 8px;
+                box-shadow: -4px 0 30px rgba(0,0,0,0.08);
+                transition: right 0.4s var(--ease);
+            }
+            .nav-links.open { right: 0; }
+            .nav-links a {
+                font-size: 1rem;
+                padding: 12px 16px;
+            }
+            .nav-hamburger { display: flex; }
+        }
+    </style>
+
+    <!-- ============================================================
+         5. HOME / HERO
+         ============================================================ -->
+    <style>
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: var(--navbar-h);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Parallax background layers */
+        .hero-bg-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hero-bg-gradient {
+            background: radial-gradient(ellipse 80% 70% at 50% 40%, #ffffff 0%, #faf9f6 40%, #f0eff0 100%);
+            /* Subtle blue-purple tint at edges */
+        }
+        .hero-bg-accent-blob {
+            opacity: 0.25;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(123,140,181,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 60%, rgba(142,144,190,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(168,153,200,0.06) 0%, transparent 50%);
+        }
+        /* Dot pattern */
+        .hero-bg-dots {
+            opacity: 0.25;
+            background-image: radial-gradient(circle, rgba(123,140,181,0.2) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: heroFadeIn 1s 0.5s var(--ease-out) both;
+        }
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Avatar */
+        .hero-avatar-ring {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            padding: 3px;
+            background: var(--accent-gradient);
+            margin: 0 auto 32px;
+            animation: avatarShine 4s ease infinite;
+        }
+        @keyframes avatarShine {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+        .hero-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            font-weight: 300;
+            color: var(--accent);
+            font-family: var(--font-serif);
+            transition: background 0.4s;
+        }
+        .hero-avatar-ring:hover .hero-avatar-inner {
+            background: #f5f4f8;
+        }
+
+        .hero-name {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .hero-name .dot {
+            color: var(--accent);
+            display: inline-block;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%, 100% { opacity: 0.3; transform: translateY(0); }
+            50%      { opacity: 1; transform: translateY(-4px); }
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .hero-bio {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.85;
+        }
+
+        /* Scroll-down indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            animation: hintFloat 3s ease-in-out infinite;
+        }
+        .scroll-hint .chevron {
+            width: 16px;
+            height: 16px;
+            border-right: 1.5px solid var(--accent-soft);
+            border-bottom: 1.5px solid var(--accent-soft);
+            transform: rotate(45deg);
+            animation: chevronBounce 2s ease-in-out infinite;
+        }
+        .scroll-hint .chevron:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+        .scroll-hint .chevron:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        @keyframes hintFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(6px); }
+        }
+        @keyframes chevronBounce {
+            0%, 100% { opacity: 0.25; transform: rotate(45deg) translateY(0); }
+            50%      { opacity: 0.8; transform: rotate(45deg) translateY(-5px); }
+        }
+    </style>
+
+    <!-- ============================================================
+         6. ABOUT SECTION
+         ============================================================ -->
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        /* Photo card */
+        .about-photo-card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+        .about-photo-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--accent-gradient-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-soft);
+            font-family: var(--font-serif);
+        }
+        .about-photo-card .photo-caption {
+            padding: 16px 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Info text */
+        .about-info h3 {
+            font-size: 0.9rem;
+            color: var(--accent-dark);
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin: 24px 0 12px;
+            font-family: var(--font-sans);
+        }
+        .about-info h3:first-child { margin-top: 0; }
+        .about-info p {
+            font-size: 0.93rem;
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+
+        /* Quote */
+        .about-quote {
+            border-left: 3px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: var(--accent-gradient-subtle);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        /* Skill bars */
+        .skill-row {
+            margin-bottom: 18px;
+        }
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .skill-label span:last-child {
+            color: var(--accent-dark);
+            font-weight: 500;
+        }
+        .skill-track {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.2s var(--ease-out);
+        }
+
+        /* Interest tags */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .tag {
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            cursor: default;
+            background: var(--card);
+        }
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+            background: rgba(123,140,181,0.04);
+        }
+
+        /* Stats mini */
+        .stats-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 24px 0;
+        }
+        .stat-mini {
+            text-align: center;
+            padding: 20px 12px;
+            background: var(--card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+        .stat-mini:hover {
+            border-color: var(--accent-soft);
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-mini .sm-num {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            font-family: var(--font-serif);
+        }
+        .stat-mini .sm-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 1px;
+            background: linear-gradient(180deg, var(--accent), var(--border), var(--accent));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .timeline-item .tl-date {
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+            font-weight: 500;
+        }
+        .timeline-item .tl-title {
+            font-size: 0.93rem;
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .timeline-item .tl-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+    </style>
+
+    <!-- ============================================================
+         7. PORTFOLIO SECTION
+         ============================================================ -->
+    <style>
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        .filter-pill {
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-family: var(--font-sans);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+        .filter-pill.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Masonry grid via CSS columns */
+        .portfolio-grid {
+            columns: 3;
+            column-gap: 20px;
+        }
+        .project-card {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+        .project-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+        .project-card .pc-image {
+            width: 100%;
+            aspect-ratio: auto;
+            display: block;
+            /* Background gradient placeholder */
+            min-height: 140px;
+        }
+        .project-card .pc-body {
+            padding: 20px 22px;
+        }
+        .project-card .pc-body h4 {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .project-card .pc-body p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pc-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .pc-tech span {
+            font-size: 0.7rem;
+            letter-spacing: 0.3px;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            background: rgba(123,140,181,0.06);
+            color: var(--accent-dark);
+            border: 1px solid rgba(123,140,181,0.1);
+        }
+
+        /* Card image backgrounds */
+        .pc-img-1 { background: linear-gradient(135deg, #e8ecf4, #d5dcef, #c8d0e8); }
+        .pc-img-2 { background: linear-gradient(135deg, #e4e0f0, #d8d2ea, #d0c8e5); }
+        .pc-img-3 { background: linear-gradient(135deg, #e6edf2, #d8e2ed, #cbd6e5); }
+        .pc-img-4 { background: linear-gradient(135deg, #ede8f0, #e2d9e8, #d5cce0); }
+        .pc-img-5 { background: linear-gradient(135deg, #e8edf0, #d9e0e8, #ced5e0); }
+        .pc-img-6 { background: linear-gradient(135deg, #ece6f2, #ded4e8, #d0c6de); }
+    </style>
+
+    <!-- ============================================================
+         8. BLOG SECTION
+         ============================================================ -->
+    <style>
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .article-card {
+            display: flex;
+            gap: 24px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+        .article-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+        .article-thumb {
+            width: 160px;
+            height: 110px;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+            background: var(--accent-gradient-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-soft);
+        }
+        .article-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .article-body .art-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .article-body h4 {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .article-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+        .art-tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .art-tags span {
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            background: rgba(123,140,181,0.05);
+            color: var(--accent-dark);
+            border: 1px solid rgba(123,140,181,0.1);
+        }
+
+        /* Comments placeholder */
+        .comments-placeholder {
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <!-- ============================================================
+         9. CONTACT SECTION
+         ============================================================ -->
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        /* Form */
+        .contact-form {
+            background: var(--card);
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-family: var(--font-sans);
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(123,140,181,0.1);
+        }
+        .form-group textarea {
+            min-height: 120px;
+        }
+        .form-group .field-error {
+            font-size: 0.78rem;
+            color: #c0392b;
+            margin-top: 4px;
+            display: none;
+        }
+        .form-group.error .field-error {
+            display: block;
+        }
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 3px rgba(192,57,43,0.08);
+        }
+
+        .btn-submit {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: var(--radius-full);
+            border: none;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-size: 0.92rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.35s var(--ease);
+            box-shadow: var(--shadow-button);
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(123,140,181,0.35);
+        }
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--accent-dark);
+            font-size: 1rem;
+        }
+        .form-success.visible { display: block; }
+
+        /* Info cards */
+        .contact-info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: var(--card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-card:hover {
+            border-color: var(--accent-soft);
+            transform: translateX(6px);
+            box-shadow: var(--shadow-md);
+        }
+        .contact-card .cc-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            background: rgba(123,140,181,0.06);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .contact-card .cc-info .cc-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .contact-card .cc-info .cc-value {
+            font-size: 0.92rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* QR placeholder */
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+
+    <!-- ============================================================
+         10. MODAL OVERLAY
+         ============================================================ -->
+    <style>
+        #modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s var(--ease);
+        }
+        #modal.active {
+            pointer-events: auto;
+            opacity: 1;
+        }
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .modal-card {
+            position: relative;
+            width: min(700px, 92vw);
+            max-height: 85vh;
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            overflow-y: auto;
+            padding: 44px 40px;
+            transform: translateY(40px) scale(0.94);
+            transition: transform 0.45s var(--ease-out);
+            box-shadow: var(--shadow-lg);
+        }
+        #modal.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+            margin: -16px -12px 0 0;
+        }
+        .modal-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(123,140,181,0.04);
+        }
+        .modal-body { clear: both; padding-top: 8px; }
+        .modal-body h2 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .modal-body p {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        .modal-body .modal-section-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin: 24px 0 10px;
+        }
+        .modal-body .modal-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .modal-body .modal-tech span {
+            font-size: 0.78rem;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(123,140,181,0.06);
+            color: var(--accent-dark);
+            border: 1px solid rgba(123,140,181,0.12);
+        }
+    </style>
+
+    <!-- ============================================================
+         11. ANIMATIONS & UTILITIES
+         ============================================================ -->
+    <style>
+        /* Scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden SVG for noise filter (used by splash) -->
+    <svg class="sr-only" aria-hidden="true">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+        </filter>
+    </svg>
+
+    <!-- ================================================================
+         SPLASH OVERLAY
+         ================================================================ -->
+    <div id="splash">
+        <div class="splash-content">
+            <div class="splash-icon">◇</div>
+            <h1 class="splash-name">李 坤</h1>
+            <p class="splash-tagline">创造 · 记录 · 探索</p>
+            <button class="splash-enter" id="splashEnter" aria-label="进入网站">进 入</button>
+            <p class="nojs-note">欢迎来到我的个人空间</p>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         NAVBAR
+         ================================================================ -->
+    <header id="navbar">
+        <a href="#home" class="nav-logo" aria-label="返回首页">李<span class="nav-logo-dot">·</span>坤</a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-section="home" class="active">首页</a></li>
+                <li><a href="#about" data-section="about">关于我</a></li>
+                <li><a href="#portfolio" data-section="portfolio">作品集</a></li>
+                <li><a href="#blog" data-section="blog">博客</a></li>
+                <li><a href="#contact" data-section="contact">联系</a></li>
+            </ul>
+            <button class="nav-hamburger" id="navHamburger" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="mainContent">
+        <!-- ============================================================
+             HOME / HERO
+             ============================================================ -->
+        <section id="home" class="section">
+            <div class="hero-bg-layer hero-bg-gradient"></div>
+            <div class="hero-bg-layer hero-bg-accent-blob" id="heroBlob"></div>
+            <div class="hero-bg-layer hero-bg-dots" id="heroDots"></div>
+
+            <div class="hero-content">
+                <div class="hero-avatar-ring">
+                    <div class="hero-avatar-inner">坤</div>
+                </div>
+                <h1 class="hero-name">李<span class="dot">·</span>坤</h1>
+                <p class="hero-tagline">创造 · 记录 · 探索</p>
+                <p class="hero-bio">
+                    一个热爱代码与光影的学生<br>相信少即是多，追求恰到好处的设计
+                </p>
+            </div>
+
+            <div class="scroll-hint" aria-hidden="true">
+                <span>向下浏览</span>
+                <div class="chevron"></div>
+                <div class="chevron"></div>
+                <div class="chevron"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             ABOUT
+             ============================================================ -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="section-label reveal">01 / 关于</div>
+                <h2 class="section-title reveal reveal-delay-1">关于我</h2>
+                <p class="section-desc reveal reveal-delay-1">
+                    一个热爱技术也热爱生活的学生，专注于前端开发与交互设计。
+                </p>
+
+                <div class="about-grid">
+                    <!-- Photo -->
+                    <div class="about-photo-card reveal reveal-delay-2">
+                        <div class="about-photo-placeholder">坤</div>
+                        <div class="photo-caption">李坤 · 学生 & 前端爱好者</div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="about-info">
+                        <p class="reveal reveal-delay-2">
+                            嗨，我是李坤。从 Python 入门编程世界，到被网页的即时可视化所吸引，我逐渐找到了自己真正热爱的方向——在浏览器里构建有温度的体验。每一个像素、每一段动画、每一次点击反馈，都值得被认真对待。
+                        </p>
+
+                        <div class="about-quote reveal reveal-delay-3">
+                            "Less but better —— 少，但更好。不为炫技而堆砌，只在恰到好处的地方用力。"
+                        </div>
+
+                        <!-- Skills -->
+                        <h3 class="reveal reveal-delay-3">✦ 技术能力</h3>
+                        <div class="skill-row reveal reveal-delay-3">
+                            <div class="skill-label"><span>HTML5 / CSS3</span><span>85%</span></div>
+                            <div class="skill-track"><div class="skill-fill" data-level="85"></div></div>
+                        </div>
+                        <div class="skill-row reveal reveal-delay-3">
+                            <div class="skill-label"><span>JavaScript (ES6+)</span><span>70%</span></div>
+                            <div class="skill-track"><div class="skill-fill" data-level="70"></div></div>
+                        </div>
+                        <div class="skill-row reveal reveal-delay-3">
+                            <div class="skill-label"><span>Python</span><span>75%</span></div>
+                            <div class="skill-track"><div class="skill-fill" data-level="75"></div></div>
+                        </div>
+                        <div class="skill-row reveal reveal-delay-3">
+                            <div class="skill-label"><span>UI / UX 设计</span><span>60%</span></div>
+                            <div class="skill-track"><div class="skill-fill" data-level="60"></div></div>
+                        </div>
+
+                        <!-- Interests -->
+                        <h3 class="reveal reveal-delay-4">✦ 兴趣爱好</h3>
+                        <div class="tag-cloud reveal reveal-delay-4">
+                            <span class="tag">💻 编程</span>
+                            <span class="tag">📷 摄影</span>
+                            <span class="tag">🎨 UI 设计</span>
+                            <span class="tag">📚 阅读</span>
+                            <span class="tag">☕ 咖啡</span>
+                            <span class="tag">🎵 独立音乐</span>
+                            <span class="tag">🌿 极简主义</span>
+                            <span class="tag">🚶 散步思考</span>
+                        </div>
+
+                        <!-- Mini stats -->
+                        <div class="stats-mini reveal reveal-delay-4">
+                            <div class="stat-mini">
+                                <div class="sm-num" data-animate="5">0</div>
+                                <div class="sm-label">完成项目</div>
+                            </div>
+                            <div class="stat-mini">
+                                <div class="sm-num" data-animate="3">0</div>
+                                <div class="sm-label">技术栈</div>
+                            </div>
+                            <div class="stat-mini">
+                                <div class="sm-num" data-animate="200">0</div>
+                                <div class="sm-label">杯咖啡/年</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <h3 style="margin-top:48px;" class="reveal">✦ 成长旅程</h3>
+                <div class="timeline reveal" style="max-width:600px;margin-top:20px;">
+                    <div class="timeline-item">
+                        <div class="tl-date">2024 · 现在</div>
+                        <div class="tl-title">深入前端开发</div>
+                        <div class="tl-desc">系统学习 JavaScript 生态、CSS 动画、交互设计。搭建个人网站，关注用户体验的每一个细节。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="tl-date">2023</div>
+                        <div class="tl-title">接触 Web 开发</div>
+                        <div class="tl-desc">从 HTML/CSS 入门网页制作，被「写代码就能画出界面」的过程吸引，决定深入前端。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="tl-date">2022</div>
+                        <div class="tl-title">Python 入门编程</div>
+                        <div class="tl-desc">用 Python 写了第一个脚本来自动整理桌面文件，第一次感受到编程让生活更高效。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="tl-date">更早</div>
+                        <div class="tl-title">热爱与好奇的种子</div>
+                        <div class="tl-desc">喜欢拆解电子产品、研究软件怎么运作。摄影让我学会观察光线、构图和细节。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PORTFOLIO
+             ============================================================ -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <div class="section-label reveal">02 / 作品</div>
+                <h2 class="section-title reveal reveal-delay-1">精选作品</h2>
+                <p class="section-desc reveal reveal-delay-1">
+                    每个项目都是一次学习。这里整理了几个有代表性的小成果。
+                </p>
+
+                <!-- Filter bar -->
+                <div class="filter-bar reveal reveal-delay-2" id="portfolioFilter">
+                    <button class="filter-pill active" data-filter="all">全部</button>
+                    <button class="filter-pill" data-filter="web">Web 开发</button>
+                    <button class="filter-pill" data-filter="design">设计</button>
+                    <button class="filter-pill" data-filter="tool">工具</button>
+                    <button class="filter-pill" data-filter="photo">摄影</button>
+                </div>
+
+                <!-- Masonry grid -->
+                <div class="portfolio-grid reveal reveal-delay-2" id="portfolioGrid">
+                    <!-- Card 1 -->
+                    <article class="project-card" data-category="web" data-project="personal-site">
+                        <div class="pc-image pc-img-1" style="min-height:180px;"></div>
+                        <div class="pc-body">
+                            <h4>个人网站</h4>
+                            <p>你现在正在浏览的站点。极简风格 + 蓝紫渐变，注重每一处过渡动画和交互细节。</p>
+                            <div class="pc-tech">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>响应式</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="project-card" data-category="photo" data-project="photography">
+                        <div class="pc-image pc-img-2" style="min-height:240px;"></div>
+                        <div class="pc-body">
+                            <h4>日常摄影集</h4>
+                            <p>用镜头记录日常中的安静瞬间——窗边的猫、雨后的街道、咖啡馆的暖光。</p>
+                            <div class="pc-tech">
+                                <span>摄影</span><span>Lightroom</span><span>排版</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="project-card" data-category="tool" data-project="file-sorter">
+                        <div class="pc-image pc-img-3" style="min-height:160px;"></div>
+                        <div class="pc-body">
+                            <h4>文件整理脚本</h4>
+                            <p>Python 小工具：根据文件类型自动归类、重命名、清理重复文件。</p>
+                            <div class="pc-tech">
+                                <span>Python</span><span>CLI</span><span>自动化</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="project-card" data-category="web" data-project="weather-card">
+                        <div class="pc-image pc-img-4" style="min-height:200px;"></div>
+                        <div class="pc-body">
+                            <h4>天气卡片</h4>
+                            <p>简约的天气展示小组件，练习 API 调用和 UI 设计。根据天气切换背景。</p>
+                            <div class="pc-tech">
+                                <span>JavaScript</span><span>API</span><span>CSS动画</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="project-card" data-category="design" data-project="ui-kit">
+                        <div class="pc-image pc-img-5" style="min-height:170px;"></div>
+                        <div class="pc-body">
+                            <h4>极简 UI 组件库</h4>
+                            <p>一套自用的 CSS 组件——按钮、卡片、表单，追求视觉一致性与可复用。</p>
+                            <div class="pc-tech">
+                                <span>Figma</span><span>CSS</span><span>设计系统</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="project-card" data-category="photo" data-project="street-photo">
+                        <div class="pc-image pc-img-6" style="min-height:220px;"></div>
+                        <div class="pc-body">
+                            <h4>城市街拍系列</h4>
+                            <p>探索城市角落，捕捉光影交错下的几何美感与人文瞬间。</p>
+                            <div class="pc-tech">
+                                <span>街拍</span><span>构图</span><span>后期</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             BLOG
+             ============================================================ -->
+        <section id="blog" class="section section-alt">
+            <div class="container">
+                <div class="section-label reveal">03 / 博客</div>
+                <h2 class="section-title reveal reveal-delay-1">最新文章</h2>
+                <p class="section-desc reveal reveal-delay-1">
+                    偶尔写点东西，记录学习和思考的过程。
+                </p>
+
+                <!-- Blog filter -->
+                <div class="filter-bar reveal reveal-delay-2" id="blogFilter">
+                    <button class="filter-pill active" data-filter="all">全部</button>
+                    <button class="filter-pill" data-filter="tech">技术</button>
+                    <button class="filter-pill" data-filter="life">生活</button>
+                    <button class="filter-pill" data-filter="design">设计</button>
+                    <button class="filter-pill" data-filter="notes">笔记</button>
+                </div>
+
+                <!-- Article list -->
+                <div class="article-list reveal reveal-delay-2" id="articleList">
+                    <!-- Article 1 -->
+                    <article class="article-card" data-tag="tech">
+                        <div class="article-thumb">📝</div>
+                        <div class="article-body">
+                            <div class="art-date">2026 · 06 · 01</div>
+                            <h4>纯 CSS 实现瀑布流布局的几种方法</h4>
+                            <p>比较 columns、grid 和 flexbox 三种方案在瀑布流场景下的优劣，以及响应式适配的实践总结。</p>
+                            <div class="art-tags">
+                                <span>CSS</span><span>布局</span><span>前端</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="article-card" data-tag="design">
+                        <div class="article-thumb">🎨</div>
+                        <div class="article-body">
+                            <div class="art-date">2026 · 05 · 20</div>
+                            <h4>聊聊个人网站的设计哲学</h4>
+                            <p>极简不是简陋，留白不是空白。从配色、字体到交互反馈，分享我对个人网站设计的一些思考。</p>
+                            <div class="art-tags">
+                                <span>设计</span><span>极简主义</span><span>UI</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="article-card" data-tag="tech">
+                        <div class="article-thumb">💡</div>
+                        <div class="article-body">
+                            <div class="art-date">2026 · 05 · 10</div>
+                            <h4>IntersectionObserver 实战：替代滚动事件的最佳选择</h4>
+                            <p>从滚动监听、懒加载到动画触发，全面解析 IntersectionObserver API 的使用场景和最佳实践。</p>
+                            <div class="art-tags">
+                                <span>JavaScript</span><span>性能</span><span>API</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 4 -->
+                    <article class="article-card" data-tag="life">
+                        <div class="article-thumb">☕</div>
+                        <div class="article-body">
+                            <div class="art-date">2026 · 04 · 25</div>
+                            <h4>学生开发者的日常：平衡学习与创造</h4>
+                            <p>作为一名学生开发者，如何在课程、项目和兴趣爱好之间找到平衡点的一些个人经验。</p>
+                            <div class="art-tags">
+                                <span>生活</span><span>效率</span><span>成长</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 5 -->
+                    <article class="article-card" data-tag="notes">
+                        <div class="article-thumb">📖</div>
+                        <div class="article-body">
+                            <div class="art-date">2026 · 04 · 12</div>
+                            <h4>Python 自动化脚本合集：让日常琐事变简单</h4>
+                            <p>整理了几个常用的 Python 自动化脚本——文件管理、批量重命名、数据整理，附带思路讲解。</p>
+                            <div class="art-tags">
+                                <span>Python</span><span>自动化</span><span>效率</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Comments placeholder -->
+                <div class="comments-placeholder reveal">
+                    <p>💬 评论区即将开放 · 敬请期待</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             CONTACT
+             ============================================================ -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-label reveal">04 / 联系</div>
+                <h2 class="section-title reveal reveal-delay-1">联系我</h2>
+                <p class="section-desc reveal reveal-delay-1">
+                    很高兴认识你！如有合作、交流或只是想打个招呼，欢迎通过以下方式联系。
+                </p>
+
+                <div class="contact-grid">
+                    <!-- Form -->
+                    <div class="contact-form reveal reveal-delay-2" id="contactFormWrapper">
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name">姓名</label>
+                                <input type="text" id="name" placeholder="你的名字" autocomplete="name" value="LIKUN">
+                                <span class="field-error">请输入姓名</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">邮箱</label>
+                                <input type="email" id="email" placeholder="your@email.com" autocomplete="email" value="1901056967@qq.com">
+                                <span class="field-error">请输入有效的邮箱地址</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">留言</label>
+                                <textarea id="message" placeholder="写下你想说的话..."></textarea>
+                                <span class="field-error">请输入留言内容</span>
+                            </div>
+                            <button type="submit" class="btn-submit">发送留言</button>
+                        </form>
+                        <div class="form-success" id="formSuccess">
+                            <p style="font-size:2rem;margin-bottom:12px;">✉️</p>
+                            <p><strong>感谢你的留言！</strong></p>
+                            <p style="color:var(--text-muted);font-size:0.9rem;">我会尽快回复你。</p>
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="contact-info-cards reveal reveal-delay-3">
+                        <a class="contact-card" href="mailto:1901056967@qq.com">
+                            <div class="cc-icon">✉</div>
+                            <div class="cc-info">
+                                <div class="cc-label">邮箱</div>
+                                <div class="cc-value">1901056967@qq.com</div>
+                            </div>
+                        </a>
+                        <div class="contact-card">
+                            <div class="cc-icon">💬</div>
+                            <div class="cc-info">
+                                <div class="cc-label">微信</div>
+                                <div class="cc-value">likun_space</div>
+                            </div>
+                        </div>
+                        <a class="contact-card" href="#" target="_blank" rel="noopener">
+                            <div class="cc-icon">✦</div>
+                            <div class="cc-info">
+                                <div class="cc-label">GitHub</div>
+                                <div class="cc-value">@likun-dev</div>
+                            </div>
+                        </a>
+                        <div class="contact-card">
+                            <div class="cc-icon">◈</div>
+                            <div class="cc-info">
+                                <div class="cc-label">小红书</div>
+                                <div class="cc-value">@李坤的日常</div>
+                            </div>
+                        </div>
+                        <!-- QR Code placeholder -->
+                        <div class="contact-card">
+                            <div class="qr-placeholder">
+                                微信<br>二维码
+                            </div>
+                            <div class="cc-info">
+                                <div class="cc-label">扫码添加</div>
+                                <div class="cc-value">微信好友</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="site-footer" style="text-align:center;padding-top:60px;color:var(--text-muted);font-size:0.8rem;letter-spacing:1px;">
+                <p>© 2026 <span style="color:var(--accent);">李坤</span> · 亲手设计 & 编码</p>
+                <p style="margin-top:4px;font-size:0.72rem;">最后更新：2026年6月</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- ================================================================
+         PORTFOLIO DETAIL MODAL
+         ================================================================ -->
+    <div id="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card" id="modalCard">
+            <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         SCRIPTS
+         ================================================================ -->
+    <script>
+    (function() {
+        // ============================================================
+        // MODULE 1: Splash Screen
+        // ============================================================
+        const splash = document.getElementById('splash');
+        const splashEnter = document.getElementById('splashEnter');
+        const mainContent = document.getElementById('mainContent');
+
+        function initSplash() {
+            // Check sessionStorage — skip splash on return visits
+            if (sessionStorage.getItem('splashSeen') === 'true') {
+                splash.style.display = 'none';
+                mainContent.style.opacity = '1';
+                return;
+            }
+
+            // Main content hidden until splash exits
+            mainContent.style.opacity = '0';
+            mainContent.style.transition = 'opacity 0.5s 0.3s var(--ease-out)';
+
+            let transitioning = false;
+
+            splashEnter.addEventListener('click', function enterSite() {
+                if (transitioning) return;
+                transitioning = true;
+
+                // Fade out splash
+                splash.classList.add('splash-exit');
+                // Show main content
+                mainContent.style.opacity = '1';
+
+                // Cleanup after transition
+                splash.addEventListener('transitionend', function onEnd(e) {
+                    if (e.target === splash && e.propertyName === 'opacity') {
+                        splash.style.display = 'none';
+                        sessionStorage.setItem('splashSeen', 'true');
+                        splash.removeEventListener('transitionend', onEnd);
+                    }
+                });
+
+                // Fallback: cleanup after 1s in case transitionend doesn't fire
+                setTimeout(function() {
+                    if (splash.style.display !== 'none') {
+                        splash.style.display = 'none';
+                        sessionStorage.setItem('splashSeen', 'true');
+                    }
+                }, 1000);
+            });
+        }
+
+        // ============================================================
+        // MODULE 2: Navbar
+        // ============================================================
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.getElementById('navLinks');
+        const navHamburger = document.getElementById('navHamburger');
+        const allNavAnchors = navLinks.querySelectorAll('a');
+
+        function initNavbar() {
+            // Sentry element to detect scroll past hero
+            const sentinel = document.createElement('div');
+            sentinel.style.position = 'absolute';
+            sentinel.style.top = '80px';
+            sentinel.style.left = '0';
+            sentinel.style.width = '1px';
+            sentinel.style.height = '1px';
+            sentinel.style.pointerEvents = 'none';
+            document.getElementById('home').appendChild(sentinel);
+
+            const navObserver = new IntersectionObserver(function(entries) {
+                // When sentinel is NOT intersecting, we've scrolled past 80px
+                if (entries[0].isIntersecting) {
+                    navbar.classList.remove('scrolled');
+                } else {
+                    navbar.classList.add('scrolled');
+                }
+            }, { threshold: 0 });
+
+            navObserver.observe(sentinel);
+
+            // Active section tracking
+            const sections = document.querySelectorAll('section[id]');
+            const sectionObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        allNavAnchors.forEach(function(a) {
+                            a.classList.toggle('active', a.dataset.section === id);
+                        });
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: '-64px 0px -40% 0px' });
+
+            sections.forEach(function(s) { sectionObserver.observe(s); });
+
+            // Mobile hamburger toggle
+            navHamburger.addEventListener('click', function() {
+                const isOpen = navLinks.classList.toggle('open');
+                navHamburger.classList.toggle('open', isOpen);
+                navHamburger.setAttribute('aria-expanded', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+
+            // Close mobile nav on link click
+            allNavAnchors.forEach(function(a) {
+                a.addEventListener('click', function() {
+                    if (navLinks.classList.contains('open')) {
+                        navLinks.classList.remove('open');
+                        navHamburger.classList.remove('open');
+                        navHamburger.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+        }
+
+        // ============================================================
+        // MODULE 3: Portfolio Filter
+        // ============================================================
+        function initPortfolioFilter() {
+            const filterBar = document.getElementById('portfolioFilter');
+            const grid = document.getElementById('portfolioGrid');
+            if (!filterBar || !grid) return;
+
+            const pills = filterBar.querySelectorAll('.filter-pill');
+            const cards = grid.querySelectorAll('.project-card');
+
+            pills.forEach(function(pill) {
+                pill.addEventListener('click', function() {
+                    pills.forEach(function(p) { p.classList.remove('active'); });
+                    pill.classList.add('active');
+
+                    const filter = pill.dataset.filter;
+                    cards.forEach(function(card) {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = '';
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ============================================================
+        // MODULE 4: Blog Filter
+        // ============================================================
+        function initBlogFilter() {
+            const filterBar = document.getElementById('blogFilter');
+            const list = document.getElementById('articleList');
+            if (!filterBar || !list) return;
+
+            const pills = filterBar.querySelectorAll('.filter-pill');
+            const articles = list.querySelectorAll('.article-card');
+
+            pills.forEach(function(pill) {
+                pill.addEventListener('click', function() {
+                    pills.forEach(function(p) { p.classList.remove('active'); });
+                    pill.classList.add('active');
+
+                    const filter = pill.dataset.filter;
+                    articles.forEach(function(article) {
+                        if (filter === 'all' || article.dataset.tag === filter) {
+                            article.style.display = '';
+                        } else {
+                            article.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ============================================================
+        // MODULE 5: Modal System
+        // ============================================================
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modalBody');
+        const modalCard = document.getElementById('modalCard');
+        const modalClose = document.getElementById('modalClose');
+
+        // Project detail data
+        var projectData = {
+            'personal-site': {
+                title: '个人网站',
+                imageClass: 'pc-img-1',
+                desc: '你现在正在浏览的站点。从设计到编码全部由个人完成，目标是打造一个干净、舒适、有温度的个人空间。',
+                detail: '整体采用极简现代风格，以浅灰、米白为基础底色，搭配低饱和度的蓝紫渐变作为点缀色。页面留白充足，弱化繁杂装饰，突出干净通透的视觉感受。全站使用纯手写 HTML/CSS/JS，无任何框架，注重每一处过渡动画和交互细节的处理。',
+                tech: ['HTML5', 'CSS3', 'JavaScript', '响应式设计', 'IntersectionObserver', 'CSS Grid'],
+                approach: '确定"轻量、纯粹、有呼吸感"的设计方向 → 选定蓝紫渐变配色方案 → 纸上草图布局 → 手写代码实现 → 逐项打磨过渡动画与交互反馈。',
+                result: '一个完全由个人设计开发的静态网站，代码简洁可维护，加载速度快，在各设备上均有良好的浏览体验。'
+            },
+            'photography': {
+                title: '日常摄影集',
+                imageClass: 'pc-img-2',
+                desc: '用镜头记录日常中的安静瞬间——窗边的猫、雨后的街道、咖啡馆的暖光。在构图和调色中磨练审美。',
+                detail: '摄影是我观察世界的方式。相比宏大的风景，我更偏爱日常中那些被忽略的安静角落——午后窗台的光影、雨后地面倒映的街灯、咖啡馆角落里的暖黄色灯光。每一张照片都是某个瞬间情绪的锚点。',
+                tech: ['摄影', 'Lightroom', '排版设计'],
+                approach: '随身携带手机/相机 → 观察光线与构图 → 后期使用 Lightroom 统一色调 → 系列化整理与排版。',
+                result: '积累了一套具有个人风格的生活摄影作品，在社交媒体上获得了不错的反响，也反哺了UI设计中的色彩感知能力。'
+            },
+            'file-sorter': {
+                title: '文件整理脚本',
+                imageClass: 'pc-img-3',
+                desc: 'Python 写的小工具：根据文件类型自动归类、重命名、清理重复文件。让日常琐事变简单。',
+                detail: '面对杂乱无章的桌面和下载文件夹，手动整理既费时又容易遗漏。于是用 Python 写了一个自动化脚本——根据文件的扩展名自动归类到对应文件夹，识别并删除重复文件（基于 MD5 哈希），按规则批量重命名。',
+                tech: ['Python', '命令行工具', '自动化', 'hashlib'],
+                approach: '分析日常文件整理的需求 → 设计分类规则和目录结构 → 实现文件扫描、归类、去重三个核心模块 → 添加安全模式（先预览再执行）。',
+                result: '日常使用频率很高的小工具，整理效率提升了数倍。也是入门 Python 后的第一个实用项目，加深了对文件系统和命令行工具的理解。'
+            },
+            'weather-card': {
+                title: '天气卡片',
+                imageClass: 'pc-img-4',
+                desc: '简约的天气展示小组件，练习 API 调用和 UI 设计。玻璃拟态风格，根据天气类型切换背景。',
+                detail: '一个独立的小组件项目，调用公开天气 API 获取实时数据，以卡片形式展示。设计上尝试了"玻璃拟态"风格——半透明背景、模糊边框、柔和的阴影层次。',
+                tech: ['JavaScript', 'REST API', 'CSS动画', 'SVG图标'],
+                approach: '设计卡片UI界面 → 对接天气API → 实现数据解析与渲染 → 根据天气类型动态切换背景渐变和图标 → 添加加载与错误状态处理。',
+                result: '一个完整的小组件，涵盖了前端开发的多个关键环节：API调用、状态管理、条件渲染和动画过渡。'
+            },
+            'ui-kit': {
+                title: '极简 UI 组件库',
+                imageClass: 'pc-img-5',
+                desc: '一套自用的 CSS 组件——按钮、卡片、表单元素，追求视觉一致性、可复用性与可访问性。',
+                detail: '在实践中发现很多项目需要反复编写相似的UI组件，于是沉淀了一套自用的CSS组件库。包含按钮、输入框、卡片、标签、弹窗等常用元素，统一了设计语言和变量体系。',
+                tech: ['Figma', 'CSS3', '设计系统', '组件化'],
+                approach: '在 Figma 中设计组件样式 → 抽象为 CSS 变量体系 → 编写可复用的 class → 编写使用文档 → 在实际项目中迭代改进。',
+                result: '一套轻量级的CSS组件方案，新项目可以直接引用，大大减少了重复劳动，也保证了视觉一致性。'
+            },
+            'street-photo': {
+                title: '城市街拍系列',
+                imageClass: 'pc-img-6',
+                desc: '探索城市角落，捕捉光影交错下的几何美感与人文瞬间。',
+                detail: '一组以城市为背景的街拍作品。关注建筑几何线条与光影的互动，也捕捉街头行人的自然状态。黑白色调为主，强调构图的力量感。',
+                tech: ['街拍摄影', '构图', '黑白后期'],
+                approach: '选择有几何感的场景 → 等待合适的光线和人物进入画面 → 后期统一为黑白调 → 系列化编排。',
+                result: '通过这组作品更加理解了"等待"在摄影中的重要性——最好的画面往往不是追来的，而是等来的。'
+            }
+        };
+
+        function openModal(projectId) {
+            var data = projectData[projectId];
+            if (!data) return;
+
+            modalBody.innerHTML =
+                '<h2>' + data.title + '</h2>' +
+                '<p>' + data.detail + '</p>' +
+                '<div class="modal-section-label">技术栈</div>' +
+                '<div class="modal-tech">' +
+                    data.tech.map(function(t) { return '<span>' + t + '</span>'; }).join('') +
+                '</div>' +
+                '<div class="modal-section-label">制作思路</div>' +
+                '<p>' + data.approach + '</p>' +
+                '<div class="modal-section-label">项目成果</div>' +
+                '<p>' + data.result + '</p>';
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function initModal() {
+            // Delegate click on project cards
+            document.getElementById('portfolioGrid').addEventListener('click', function(e) {
+                var card = e.target.closest('.project-card');
+                if (!card) return;
+                var projectId = card.dataset.project;
+                if (projectId) openModal(projectId);
+            });
+
+            modalClose.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal || e.target.classList.contains('modal-backdrop')) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        // ============================================================
+        // MODULE 6: Scroll Animations (IntersectionObserver)
+        // ============================================================
+        function initScrollReveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            if (!reveals.length) return;
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Skill bars: animate on reveal
+                        entry.target.querySelectorAll('.skill-fill').forEach(function(bar) {
+                            bar.style.width = bar.dataset.level + '%';
+                        });
+                        // Number animation
+                        entry.target.querySelectorAll('[data-animate]').forEach(function(el) {
+                            animateNum(el);
+                        });
+                        // Stop observing after reveal
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+            reveals.forEach(function(el) { observer.observe(el); });
+        }
+
+        function animateNum(el) {
+            var target = parseInt(el.dataset.animate);
+            if (isNaN(target)) return;
+            var duration = 1400;
+            var start = performance.now();
+            function tick(now) {
+                var p = Math.min((now - start) / duration, 1);
+                var eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
+                el.textContent = Math.floor(eased * target) + (target >= 100 ? '+' : '');
+                if (p < 1) requestAnimationFrame(tick);
+                else el.textContent = target + (target >= 100 ? '+' : '');
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // ============================================================
+        // MODULE 7: Contact Form
+        // ============================================================
+        function initContactForm() {
+            var form = document.getElementById('contactForm');
+            var wrapper = document.getElementById('contactFormWrapper');
+            var success = document.getElementById('formSuccess');
+            if (!form) return;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Reset errors
+                form.querySelectorAll('.form-group').forEach(function(g) { g.classList.remove('error'); });
+
+                var name = document.getElementById('name');
+                var email = document.getElementById('email');
+                var message = document.getElementById('message');
+                var valid = true;
+
+                if (!name.value.trim()) {
+                    name.closest('.form-group').classList.add('error');
+                    valid = false;
+                }
+                if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                    email.closest('.form-group').classList.add('error');
+                    valid = false;
+                }
+                if (!message.value.trim()) {
+                    message.closest('.form-group').classList.add('error');
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                // Show success
+                form.style.display = 'none';
+                success.classList.add('visible');
+
+                // Reset after delay
+                setTimeout(function() {
+                    form.reset();
+                    form.style.display = '';
+                    success.classList.remove('visible');
+                }, 4000);
+            });
+
+            // Clear error on input
+            form.querySelectorAll('input, textarea').forEach(function(field) {
+                field.addEventListener('input', function() {
+                    field.closest('.form-group').classList.remove('error');
+                });
+            });
+        }
+
+        // ============================================================
+        // MODULE 8: Parallax (subtle — disabled on mobile)
+        // ============================================================
+        function initParallax() {
+            var isMobile = window.matchMedia('(max-width: 768px)').matches;
+            if (isMobile) return;
+
+            var heroDots = document.getElementById('heroDots');
+            var heroBlob = document.getElementById('heroBlob');
+            if (!heroDots && !heroBlob) return;
+
+            var ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(function() {
+                        var scrollY = window.pageYOffset;
+                        // Only apply while hero is visible (within first 100vh)
+                        var vh = window.innerHeight;
+                        if (scrollY < vh) {
+                            var factor = scrollY / vh;
+                            if (heroDots) {
+                                heroDots.style.transform = 'translateY(' + (scrollY * 0.15) + 'px)';
+                            }
+                            if (heroBlob) {
+                                heroBlob.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+                            }
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        function init() {
+            initSplash();
+            initNavbar();
+            initPortfolioFilter();
+            initBlogFilter();
+            initModal();
+            initScrollReveal();
+            initContactForm();
+            initParallax();
+        }
+
+        // Run when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // Console greeting
+        console.log(
+            '%c 李坤 · 个人空间 %c 极简 · 蓝紫渐变 ',
+            'background:#7b8cb5;color:#fff;padding:6px 12px;border-radius:4px 0 0 4px;font-weight:600;',
+            'background:#f3f2ee;color:#5a5a5a;padding:6px 12px;border-radius:0 4px 4px 0;'
+        );
+    })();
+    </script>
+</body>
+</html>
